@@ -1,0 +1,346 @@
+<div class="min-h-screen bg-slate-50 flex">
+
+  <!-- Left Section -->
+  <div
+    class="hidden lg:flex lg:w-1/2 bg-indigo-600 text-white relative overflow-hidden"
+  >
+
+    <!-- Background decoration -->
+    <div
+      class="absolute -top-32 -left-32 w-96 h-96 bg-indigo-500 rounded-full opacity-50"
+    ></div>
+
+    <div
+      class="absolute -bottom-40 -right-20 w-96 h-96 bg-indigo-700 rounded-full opacity-50"
+    ></div>
+
+    <div class="relative z-10 flex flex-col justify-center px-16 xl:px-24">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-10">
+
+        <div
+          class="w-11 h-11 rounded-xl bg-white text-indigo-600
+                 flex items-center justify-center font-bold text-xl"
+        >
+          W
+        </div>
+
+        <span class="text-2xl font-bold">
+          Worker Daily
+        </span>
+
+      </div>
+
+      <!-- Heading -->
+      <h1
+        class="text-4xl xl:text-5xl font-bold leading-tight max-w-lg"
+      >
+        Find trusted workers for your everyday needs.
+      </h1>
+
+      <p class="mt-6 text-indigo-100 text-lg max-w-md leading-relaxed">
+        Connect with skilled and trusted professionals near you —
+        plumbers, electricians, painters, carpenters and more.
+      </p>
+
+      <!-- Services -->
+      <div class="mt-10 grid grid-cols-2 gap-4 max-w-md">
+
+        <div
+          class="bg-white/10 backdrop-blur-sm rounded-xl p-4
+                 border border-white/10"
+        >
+          <div class="text-2xl mb-2">🔧</div>
+          <p class="font-medium">Plumbers</p>
+        </div>
+
+        <div
+          class="bg-white/10 backdrop-blur-sm rounded-xl p-4
+                 border border-white/10"
+        >
+          <div class="text-2xl mb-2">⚡</div>
+          <p class="font-medium">Electricians</p>
+        </div>
+
+        <div
+          class="bg-white/10 backdrop-blur-sm rounded-xl p-4
+                 border border-white/10"
+        >
+          <div class="text-2xl mb-2">🎨</div>
+          <p class="font-medium">Painters</p>
+        </div>
+
+        <div
+          class="bg-white/10 backdrop-blur-sm rounded-xl p-4
+                 border border-white/10"
+        >
+          <div class="text-2xl mb-2">🪚</div>
+          <p class="font-medium">Carpenters</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Right Section -->
+  <div
+    class="w-full lg:w-1/2 flex items-center justify-center
+           px-5 py-10 sm:px-8"
+  >
+
+    <div class="w-full max-w-md">
+
+      <!-- Mobile Logo -->
+      <div class="flex lg:hidden items-center justify-center gap-3 mb-10">
+
+        <div
+          class="w-11 h-11 rounded-xl bg-indigo-600 text-white
+                 flex items-center justify-center font-bold text-xl"
+        >
+          W
+        </div>
+
+        <span class="text-2xl font-bold text-slate-900">
+          Worker Daily
+        </span>
+
+      </div>
+
+
+      <!-- Login Card -->
+      <div
+        class="bg-white rounded-2xl shadow-sm
+               border border-slate-200 p-6 sm:p-8"
+      >
+
+        <!-- Header -->
+        <div class="mb-8">
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+            Welcome back
+          </h2>
+
+          <p class="mt-2 text-slate-500">
+            Sign in to continue to Worker Daily
+          </p>
+
+        </div>
+
+
+        <!-- Form -->
+        <form
+          [formGroup]="loginForm"
+          (ngSubmit)="onSubmit()"
+          class="space-y-5"
+        >
+
+          <!-- Email -->
+          <div>
+
+            <label
+              for="email"
+              class="block text-sm font-medium text-slate-700 mb-2"
+            >
+              Email address
+            </label>
+
+            <div class="relative">
+
+              <lucide-icon
+                [img]="Mail"
+                class="absolute left-3 top-1/2
+                       -translate-y-1/2 w-5 h-5 text-slate-400"
+              ></lucide-icon>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                class="w-full h-12 rounded-xl border border-slate-200
+                       pl-11 pr-4 text-sm text-slate-900
+                       outline-none transition
+                       focus:border-indigo-500
+                       focus:ring-4 focus:ring-indigo-100"
+              />
+
+            </div>
+
+            @if (
+              loginForm.controls.email.touched &&
+              loginForm.controls.email.invalid
+            ) {
+
+              <p class="mt-2 text-sm text-red-500">
+
+                @if (loginForm.controls.email.errors?.['required']) {
+                  Email is required.
+                }
+
+                @if (loginForm.controls.email.errors?.['email']) {
+                  Please enter a valid email address.
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Password -->
+          <div>
+
+            <div class="flex items-center justify-between mb-2">
+
+              <label
+                for="password"
+                class="block text-sm font-medium text-slate-700"
+              >
+                Password
+              </label>
+
+              <a
+                routerLink="/forgot-password"
+                class="text-sm font-medium text-indigo-600
+                       hover:text-indigo-700"
+              >
+                Forgot password?
+              </a>
+
+            </div>
+
+
+            <div class="relative">
+
+              <lucide-icon
+                [img]="Lock"
+                class="absolute left-3 top-1/2
+                       -translate-y-1/2 w-5 h-5 text-slate-400"
+              ></lucide-icon>
+
+
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                class="w-full h-12 rounded-xl border border-slate-200
+                       pl-11 pr-12 text-sm text-slate-900
+                       outline-none transition
+                       focus:border-indigo-500
+                       focus:ring-4 focus:ring-indigo-100"
+              />
+
+
+              <!-- Password Toggle -->
+              <button
+                type="button"
+                (click)="togglePassword()"
+                class="absolute right-3 top-1/2
+                       -translate-y-1/2
+                       text-slate-400 hover:text-slate-600
+                       transition"
+                [attr.aria-label]="
+                  showPassword ? 'Hide password' : 'Show password'
+                "
+              >
+
+                @if (showPassword) {
+
+                  <lucide-icon
+                    [img]="EyeOff"
+                    class="w-5 h-5"
+                  ></lucide-icon>
+
+                } @else {
+
+                  <lucide-icon
+                    [img]="Eye"
+                    class="w-5 h-5"
+                  ></lucide-icon>
+
+                }
+
+              </button>
+
+            </div>
+
+
+            @if (
+              loginForm.controls.password.touched &&
+              loginForm.controls.password.invalid
+            ) {
+
+              <p class="mt-2 text-sm text-red-500">
+
+                @if (loginForm.controls.password.errors?.['required']) {
+                  Password is required.
+                }
+
+                @if (loginForm.controls.password.errors?.['minlength']) {
+                  Password must be at least 6 characters.
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Login Button -->
+          <button
+            type="submit"
+            class="w-full h-12 rounded-xl
+                   bg-indigo-600 text-white
+                   font-semibold text-sm
+                   hover:bg-indigo-700
+                   active:scale-[0.98]
+                   transition-all
+                   shadow-sm"
+          >
+            Sign in
+          </button>
+
+        </form>
+
+
+        <!-- Register -->
+        <div class="mt-8 text-center">
+
+          <p class="text-sm text-slate-500">
+
+            Don't have an account?
+
+            <a
+              routerLink="/register"
+              class="font-semibold text-indigo-600
+                     hover:text-indigo-700 ml-1"
+            >
+              Create account
+            </a>
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- Footer -->
+      <p class="text-center text-xs text-slate-400 mt-6">
+        © 2026 Worker Daily. All rights reserved.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
